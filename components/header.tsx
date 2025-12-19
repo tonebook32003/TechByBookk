@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { useState, useEffect } from 'react'
 import { Menu, X, User, LogOut } from 'lucide-react'
 import { LoginModal } from './login-modal'
+import { ThemeToggle } from './theme-toggle'
 import { useUser, useClerk, useAuth } from '@clerk/nextjs'
 import { useRouter, useSearchParams } from 'next/navigation'
 
@@ -59,6 +60,7 @@ export function Header() {
                         <Link href="/blog" className="text-foreground/80 hover:text-accent transition">Blog</Link>
                         <a href="#categories" className="text-foreground/80 hover:text-accent transition">Topics</a>
                         <a href="#contact" className="text-foreground/80 hover:text-accent transition">Contact</a>
+                        <ThemeToggle />
                         {userLoaded && (isSignedIn || userId) ? (
                             <div className="relative">
                                 <button
@@ -127,6 +129,10 @@ export function Header() {
                         <Link href="/blog" className="text-foreground/80 hover:text-accent transition">Blog</Link>
                         <a href="#categories" className="text-foreground/80 hover:text-accent transition">Topics</a>
                         <a href="#contact" className="text-foreground/80 hover:text-accent transition">Contact</a>
+                        <div className="flex items-center gap-2">
+                            <span className="text-foreground/80">Theme:</span>
+                            <ThemeToggle />
+                        </div>
                         {userLoaded && (isSignedIn || userId) ? (
                             <div className="flex flex-col gap-2">
                                 <div className="px-4 py-2 border-b border-border flex items-center gap-3">
